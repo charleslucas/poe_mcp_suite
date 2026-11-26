@@ -225,6 +225,10 @@ Every sim in this playbook reads the build the user has open. That state is shar
 - **Quote PoB's values, don't recompute them.** `Current output value`, the Attributes/Requirement panel, and build issues are already computed — hand-summing breakdown rows has produced both a wrong attribute requirement and a wrong resistance base.
 - **Restore what you changed.** Test items stay in the item list but must end unequipped, and any slot you touched is put back exactly; say so in the output. Never swap equipped gear speculatively on a build the user is playing.
 - **A loadout is four families** (tree spec + item set + skill set + config set with one title). Creating only an item set measures a mixed state.
+- **Compare `FullDPS`, not `CombinedDPS`.** CombinedDPS covers only the selected main skill; FullDPS sums every group flagged "include in Full DPS". To read one skill's own numbers (radius, per-skill DPS), select it as the main skill first. A big FullDPS drop right after `lua_import_character` usually means a group lost its Full DPS flag (the import report warns), not the gear.
+- **Read the whole set of defences on every comparison** — Life/unreserved Life, Physical/Fire/Chaos max hit taken, resists, block — not just damage. Removing one jewel (+13% chaos res) cost 35% of chaos max hit in a community fork's session and would have gone unnoticed in a damage-only table.
+- **Use realistic gem levels.** Awakened supports cap at level 5; setting 20 produces nonsense numbers.
+- **Inspiration Support** shows a big gain but needs mana spent: on a Blood Magic (0-mana) build it never gains charges, so the gain isn't real.
 
 ---
 

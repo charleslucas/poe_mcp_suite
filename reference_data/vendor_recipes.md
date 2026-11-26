@@ -1,7 +1,7 @@
 ---
-fetched: 2026-07-24
-patch: "3.29"
-source: poewiki.net/wiki/Vendor_recipe_system (page version-history to 3.28.0) + community survey 2026-07-24
+fetched: 2026-11-22
+patch: "3.30"
+source: poewiki.net/wiki/Vendor_recipe_system (re-read 2026-11-22, shows the 3.30 rare-name recipes) + community survey 2026-07-24
 scope: core
 ---
 
@@ -82,18 +82,19 @@ A full set = every equipment slot (helmet/body/gloves/boots/belt/amulet/2 rings 
 Unided **or** all-20%-quality doubles output; both triples it.
 | Output | Lowest ilvl |
 |---|---|
-| 1× Orb of Chance | 1–59 |
+| 1× Orb of Alchemy | 1–59 *(wiki 2026-11-22; was Orb of Chance)* |
 | ⭐ **1× Chaos Orb** | **60–74** |
 | 1× Regal Orb | 75–100 |
 
-Other set recipes: **Exalted Orb** = full set of same-influence rares (1 ided / 2 unided); **2 same-name rares**
-→ Chance, **3** → Alchemy (all-quality → Regal); **Straight Flush** (normal+magic+rare same base) → Augmentation
-(unided/quality scale to Alchemy); +unique → 5× Chance.
+Other set recipes: **Exalted Orb** = full set of same-influence rares (1 ided / 2 unided); **2 identified
+same-name rares → 1 Chaos Orb, 3 → 1 Exalted Orb** (✅ 3.30 change: league notes + wiki); **Straight Flush**
+(normal+magic+rare same base) → Augmentation (unided/quality scale to Alchemy); +unique → 1× Chance (wiki
+2026-11-22; was 5×).
 
 ## Other useful currency
 | Output | Inputs |
 |---|---|
-| **Vaal Orb** | `7 Vaal skill gems + 1 Sacrifice fragment` (or any Uber-Atziri unique) |
+| **Vaal Orb** | `5 Vaal skill gems` (wiki 2026-11-22; was 7 + a Sacrifice fragment) |
 | **Orb of Augmentation** | `1 rare with six affixes` |
 | **Orb of Scouring** | `1 rare with exactly 2 affixes` |
 | **Essence upgrade** | `3 Essences same type & tier` → 1 of next tier up |
@@ -107,6 +108,14 @@ Other set recipes: **Exalted Orb** = full set of same-influence rares (1 ided / 
 - **Jade / Granite Flask:** `3× Ruby/Sapphire/Topaz Flask each with a "%inc Evasion (Jade) / Armour (Granite) during Effect" mod`.
 
 ---
+
+## 3.30 changes (Covens of Umbra) — checked 2026-11-22
+- ✅ **Rare-name recipes reshuffled:** 2 identified same-name rares → Chaos Orb, 3 → Exalted Orb (league notes §Currency + wiki).
+- ✅ **Gem-level recipes survived:** the wiki still lists the Minion helmet and the five elemental/physical/chaos
+  Spell weapon recipes, unchanged. Staff results are **+2** (two-hand mod). Nothing in the 3.30 notes touches them.
+- ◐ **Other deltas vs this file's 3.29 copy** (wiki now shows them; not confirmed as 3.30 changes rather than
+  older wiki edits): low-ilvl full rare set → Alchemy (was Chance); unique Straight Flush → 1 Chance (was 5);
+  Vaal Orb from 5 Vaal gems (was 7 + Sacrifice fragment). Consistent with 3.30's "Orbs of Chance rarer" note.
 
 ## 3.29 changes (Curse of the Allflame)
 - **Socket colours reworked** (verified — see [`leagues/Allflame.md`](leagues/Allflame.md) §Gem sockets): any gem fits any colour; sockets default White; matching colour only = +10% quality. **Bench R/G/B socket options & Harvest "reforge → White" REMOVED; Vorici benches repurposed; Omen of Blanching → Omen of Trichromatism.**
