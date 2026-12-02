@@ -13,7 +13,8 @@
         "POB_RECONNECT_TIMEOUT_MS": "300000",
         "POE_TRADE_ENABLED": "true",
         "POE_SESSION_ID": "CHANGE_ME_your_POESESSID_cookie",
-        "POE_ACCOUNT_NAME": "CHANGE_ME_YourAccount#1234"
+        "POE_ACCOUNT_NAME": "CHANGE_ME_YourAccount#1234",
+        "POE_LEAGUE": "CHANGE_ME_current_league"
       }
     },
     "poe-trade-mcp": {
@@ -24,7 +25,7 @@
       "env": {
         "POE_SESSION_ID": "CHANGE_ME_your_POESESSID_cookie",
         "POE_ACCOUNT_NAME": "CHANGE_ME_YourAccount#1234",
-        "POE_LEAGUE": "Mirage",
+        "POE_LEAGUE": "CHANGE_ME_current_league",
         "POE_CONTACT_EMAIL": "CHANGE_ME_your@email.com"
       }
     },

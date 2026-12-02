@@ -296,7 +296,7 @@ Each tunnel prints something like `https://random-name.trycloudflare.com`. Save 
 
 ## Step 6 — Configure your MCP client
 
-A ready-to-edit template is included at the repo root: copy `.mcp.json.example` to `.mcp.json` and replace the four `CHANGE_ME` placeholders (clone path ×3, PoB builds path, `POE_SESSION_ID`, `POE_ACCOUNT_NAME`). Do **not** commit `.mcp.json` — it contains your session cookie.
+A ready-to-edit template is included at the repo root: copy `.mcp.json.example` to `.mcp.json` and replace every `CHANGE_ME` placeholder: the clone path (×3), the PoB builds path, `POE_SESSION_ID` (×2), `POE_ACCOUNT_NAME` (×2), `POE_CONTACT_EMAIL`, and `POE_LEAGUE` (×3: the current league name, e.g. `Covens`). Set `POE_LEAGUE` for **all three** servers — `pob-mcp` falls back to `Standard` when it is missing, with no warning. Keep the server names as they are in the template (`pob`, `poe-trade-mcp`, `poe-data-mcp`): the playbooks and `CLAUDE.md` refer to tools by those names. Do **not** commit `.mcp.json` — it contains your session cookie.
 
 ```bash
 cp .mcp.json.example .mcp.json
@@ -319,16 +319,17 @@ cp .mcp.json.example .mcp.json
         "POB_RECONNECT_TIMEOUT_MS": "300000",
         "POE_TRADE_ENABLED": "true",
         "POE_SESSION_ID": "your-poesessid-cookie-here",
-        "POE_ACCOUNT_NAME": "YourAccount#1234"
+        "POE_ACCOUNT_NAME": "YourAccount#1234",
+        "POE_LEAGUE": "CurrentLeagueName"
       }
     },
-    "poe": {
+    "poe-trade-mcp": {
       "command": "python",
       "args": ["/absolute/path/to/poe_mcp_suite/poe-trade-mcp/poe_all.py"],
       "env": {
         "POE_SESSION_ID": "your-poesessid-cookie-here",
         "POE_ACCOUNT_NAME": "YourAccount#1234",
-        "POE_LEAGUE": "Mirage",
+        "POE_LEAGUE": "CurrentLeagueName",
         "POE_CONTACT_EMAIL": "your@email.com"
         // Optional — add POE_CLIENT_ID once you have a developer account:
         // "POE_CLIENT_ID": "your-client-id-here"
@@ -336,7 +337,10 @@ cp .mcp.json.example .mcp.json
     },
     "poe-data-mcp": {
       "command": "python",
-      "args": ["/absolute/path/to/poe_mcp_suite/poe-data-mcp/server.py"]
+      "args": ["/absolute/path/to/poe_mcp_suite/poe-data-mcp/server.py"],
+      "env": {
+        "POE_LEAGUE": "CurrentLeagueName"
+      }
     }
   }
 }
@@ -364,6 +368,7 @@ Same JSON block in:
 | `POB_RECONNECT_TIMEOUT_MS` | No | TCP reconnect window ms (default `300000` = 5 min) |
 | `POE_TRADE_ENABLED` | Trade tools | `"true"` to enable trade/price tools |
 | `POE_SESSION_ID` | Private profiles | Your `POESESSID` cookie — **treat like a password, never commit** |
+| `POE_LEAGUE` | Yes | Current league name (e.g. `Covens`). Falls back to `Standard` when unset, so league-specific prices and trade searches silently target Standard. |
 | `POE_ACCOUNT_NAME` | No | Default PoE account name with discriminator (e.g. `Account#1234`) |
 | `POE_CONTACT_EMAIL` | Recommended | Real contact address; goes into the `User-Agent` as GGG's API policy requires. Without it the client still runs but cannot be reached before a throttle/block. |
 | `POE_MIN_REQUEST_INTERVAL` | No | Raises the minimum seconds between PoE API calls (default `1.5`, cannot go below `1.0`). Raise it if you ever see `429`s. |
