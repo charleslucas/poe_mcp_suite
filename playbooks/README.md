@@ -140,7 +140,7 @@ never need to edit it by hand.
 |---|---|---|
 | `ask` | How often to ask: `"always"`, `"when_costly"` (default), `"never"` (use defaults, say which) | `"when_costly"` |
 | `answers` | Saved answers to open choices, by name | `{"include_minion_mods": true}` |
-| `stash` | Scan tabs, their nicknames, the default tab and mode (see [`stash-scanning.md`](stash-scanning.md)) | `{"scan_tabs": [{"name": "Temp", "aliases": ["temp"]}], "default_tab": "Temp"}` |
+| `stash` | Scan tabs, their nicknames, the default tab and mode, whether to copy results to clipboard history (see [`stash-scanning.md`](stash-scanning.md)) | `{"scan_tabs": [{"name": "Temp", "aliases": ["temp"]}], "default_tab": "Temp"}` |
 | `faustus` | The player's own Faustus listing settings (see [`stash-scanning.md`](stash-scanning.md)) | — |
 
 Keep one player's values out of every other player's defaults: a setting that suits one player's routine is an

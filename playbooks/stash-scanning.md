@@ -84,6 +84,23 @@ can wear it). The scorer's fixed `should_trade_check` threshold (15) flags most 
 flagged 13, and the top four sold for about 1c each. So pick `min_score` from that context, offer it when it's
 unclear, and save the player's answer if they want it kept. Score is triage, not price: confirm with trade.
 
+### Copying results to clipboard history (Windows)
+
+"scan temp prices, copy them" — or `stash.copy_to_clipboard: true` in the player's preferences — puts each
+listed item into Windows clipboard history (Win+V) as its own entry, so the player can paste them one at a time
+in the game.
+
+- **Content:** the item's name and base, e.g. `Beast Hoof Stealth Boots`. One entry serves several uses: paste it
+  into the stash search to find the item (if the search finds nothing, keep just the name part, "Beast Hoof"),
+  then Ctrl+D / Ctrl+C it in game, or paste it back to Claude for a trade link.
+- **Order:** copy in reverse, lowest-ranked first, so the best item ends up on top of Win+V.
+- **Pace:** about a second between copies; copies made too close together can be dropped from the history.
+- **Limit:** Windows keeps the last 25 entries, so copy at most 25 (say how many were left out).
+- **How:** in PowerShell, `Set-Clipboard -Value $name; Start-Sleep -Milliseconds 1200` per item. Clipboard
+  history must be on (Settings → System → Clipboard, or check `EnableClipboardHistory` = 1 under
+  `HKCU:\Software\Microsoft\Clipboard`); if it's off, say so and list the names instead.
+- **Not on Windows:** there's no equivalent; list the names for the player to copy.
+
 ### Faustus settings (each player's own)
 
 Players run Faustus's shop very differently, so nothing here has a default. The first time a player asks for a
