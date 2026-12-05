@@ -2,6 +2,25 @@
 
 This repo is a git submodule container for four MCP servers for Path of Exile, usable with any MCP-compatible AI agent. There is no runnable code here — everything lives in the submodules.
 
+## The easy way: install it with Claude
+
+You don't need to follow this guide by hand. Let Claude walk you through it at your own pace:
+
+1. **Get Claude Code:** the Code tab in the Claude desktop app, or Claude Code in a terminal.
+2. **Make an empty folder** for the suite (e.g. `C:\poe_mcp_suite`) and open it in Claude Code.
+3. **Paste this:**
+   > Install poe_mcp_suite from https://github.com/charleslucas/poe_mcp_suite. Read its INSTALL.md, ask me how comfortable I am with computers, and walk me through it one step at a time.
+
+Claude asks about your experience first, then explains as much or as little as you need. You'll do a few steps yourself: approving installs, launching Path of Building, and copying your `POESESSID` cookie into the config. **Treat that cookie like a password:** put it in the config file yourself, and never paste it into chat.
+
+> **For the agent guiding the install:** ask the player's experience level before anything else and pitch every
+> explanation to it. Go one step at a time, say why each step is needed, and check it worked before moving on.
+> Install software only with the player's OK. Never ask for the `POESESSID` in chat; show the player where it goes
+> in `.mcp.json` and let them put it there. Finish with [Verifying the installation](#verifying-the-installation)
+> and [First things to try](#first-things-to-try).
+
+The rest of this guide is the full manual reference, and what Claude follows.
+
 ## Servers at a glance
 
 | Submodule | Language | What it does |

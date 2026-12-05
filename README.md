@@ -8,6 +8,11 @@ Each server runs independently and exposes a set of tools the agent can call dur
 
 poe_mcp_suite is a master git repo that acts a wrapper for four independently developed MCP tools and some other useful utilities.
 
+> **New to this, or not very technical? Let Claude install it with you.** Open an empty folder in Claude Code and
+> say: *"Install poe_mcp_suite from https://github.com/charleslucas/poe_mcp_suite. Read its INSTALL.md, ask me how
+> comfortable I am with computers, and walk me through it one step at a time."* Details:
+> [INSTALL.md → The easy way](INSTALL.md#the-easy-way-install-it-with-claude).
+
 Point your AI agent at the [`AGENTS.md`](AGENTS.md) file (or [`CLAUDE.md`](CLAUDE.md) if you use Claude Code), and it should find everything it needs to install, connect to Path of Exile and Path of Building, and use all the various API calls for the tools.
 
 If you have any issues or suggestions feel free to e-mail at zerosquaredio@gmail.com, or make changes in your own repos and create pull requests back to this one. 
