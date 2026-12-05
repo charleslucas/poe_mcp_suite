@@ -13,6 +13,22 @@ PathOfBuilding's [`src/API/TOOLS.md`](PathOfBuilding/src/API/TOOLS.md) documents
 
 Tools below are listed **by what they do**, regardless of which server hosts them. Look up specific descriptions in the per-server docs linked above.
 
+## Which tool for which job
+
+Several jobs can be done by more than one server's tools. Use the preferred one; the others' descriptions say "prefer X" (added 2026-12-04, suggested in suite issue #3).
+
+| Job | Preferred | Also available |
+|-----|-----------|----------------|
+| Trade link for a search or an item | pob `generate_trade_url` / `generate_trade_urls` (built offline, no API call) | pob `search_trade_items`, trade `search_trade`, `search_by_item_mods` (API calls; only when the listing count matters) |
+| Trade listings with prices | pob `search_trade_listings` | — |
+| Price of a named item | trade `ninja_lookup` | data `price_check` (same source), pob `get_item_price`, trade `get_price` (local price history only) |
+| Price of a specific item (gem level/quality, links) | trade `price_item` / `price_items` | — |
+| Gem data (tags, per-level stats, quality) | pob `get_gem_detail` | data `get_gem_detail` (known broken for some gems), data `search_gem` (keyword search) |
+| What can roll on an item | pob `list_craftable_mods_for_base` / `search_crafting_mods` | data `search_mods`; data `search_craft_mods` for Craft of Exile mod IDs |
+| What a passive node grants | pob `search_tree_nodes` / `get_tree_node` | data `search_passive` / `get_passive_detail` (flavor text, wiki-style detail) |
+| Comparing support gems | swap with `add_gem` / `remove_gem` / `toggle_gem`, read `lua_get_stats`; quality via `compare_gem_quality` | `analyze_skill_links`, `suggest_support_gems`, `compare_gem_setups`, `find_optimal_links` (deprecated: hand-written table, not PoB's calculations) |
+| League names | pob `get_active_leagues` | pob `get_leagues` |
+
 ---
 
 ## 🔧 Build File Management
@@ -145,8 +161,8 @@ Comprehensive coverage of how socketed jewels affect the tree. All new this iter
 | `set_gem_level` / `set_gem_quality` / `validate_gem_quality` | pob |
 | `create_socket_group` / `toggle_socket_group` / `setup_skill_with_gems` | pob |
 | `remove_skill` / `set_main_skill` / `get_skill_setup` | pob |
-| `analyze_skill_links` / `optimize_skill_links` / `find_optimal_links` | pob |
-| `suggest_support_gems` / `compare_gem_setups` / `gem_upgrade_path` | pob |
+| `optimize_skill_links` / `gem_upgrade_path` / `compare_gem_quality` | pob |
+| `analyze_skill_links` / `suggest_support_gems` / `compare_gem_setups` / `find_optimal_links` (deprecated) | pob |
 | `search_gem` / `get_gem_detail` | poe-data-mcp |
 
 ## 🛡 Items, Flasks, Anointments

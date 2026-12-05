@@ -352,6 +352,8 @@ Same JSON block in:
 - **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
 
+> **Define the servers in one place only.** If `claude_desktop_config.json` still has older `pob` / `poe` entries from an earlier setup, they can shadow the project's `.mcp.json`, and the old settings win without any warning. A typical symptom: the desktop app's `pob` entry lacks `POE_TRADE_ENABLED`, so the trade tools disappear and `generate_trade_url` reports "mapper MISSING" even though `.mcp.json` is correct. Keep the servers in `.mcp.json` (Claude Code) **or** the desktop config, not both.
+
 ---
 
 ## Key environment variables (pob-mcp)
