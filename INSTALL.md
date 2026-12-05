@@ -402,6 +402,19 @@ Quick smoke test (less thorough):
 
 ---
 
+## First things to try
+
+Once it's working, you don't need to learn any tool names. Talk to it like a player:
+
+- *"scan temp prices"*: the first time, it shows your stash tabs and asks which ones are for scanning
+- *"always copy scan results"*: results go into Windows clipboard history (Win+V), ready to paste into stash search
+- *"show my preferences"*: see what it has remembered about how you play
+
+The suite asks when something is up to you, remembers your answers if you want, and keeps them private on your
+computer. See ["Your personal settings"](README.md#your-personal-settings) in the README.
+
+---
+
 ## Backing up your data
 
 The git-tracked code is recoverable by re-cloning, but your `character_data`
