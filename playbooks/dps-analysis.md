@@ -74,7 +74,7 @@ Optional follow-up if relevant:
 
 ### Add if Q1 = Gems or All
 - Gem level/quality for all gems in main socket group
-- `mcp__pob__suggest_support_gems` and `mcp__pob__compare_gem_setups` for the main skill
+- Support choices for the main skill: swap them in PoB (`add_gem` / `remove_gem` / `toggle_gem`) and read `lua_get_stats`, as in [`build-optimization-sim.md`](build-optimization-sim.md). For quality, `compare_gem_quality`. (`suggest_support_gems` and `compare_gem_setups` are deprecated: they rate gems from a hand-written table, not PoB.)
 - Wiki page for the main skill gem if mechanics need verification
 - **Socket feasibility** — before recommending a support add/swap: `mcp__poe-trade-mcp__get_socketed_gems` confirms there's an open socket of the right **colour**, **linked** to the skill (a support only helps if linked to it). Off-colours also make a setup harder to replicate on a replacement item. Full socket pass: [`gem-socket-analysis.md`](gem-socket-analysis.md).
 
