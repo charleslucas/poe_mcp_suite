@@ -17,8 +17,13 @@ Both rate gems from a hand-written 38-gem table in `pob-mcp/src/services/skillGe
 **Repro (2026-12-04):** live Cyclone of Tumult build: no tags, archetype Generic, all six supports "Suboptimal", while `suggest_support_gems` on the same setup says "appears optimal".
 **Origin:** upstream pob-mcp (Ian Andersen), "Phase 11 – Skill Gem Recommendations" (2025-11-01), described there as a "curated gem database (20+ support gems)"; touched only for minion archetypes and Awakened→Exceptional (2026-03).
 **Same table also drives** `compare_gem_setups` (prints "Live DPS simulation per-setup is not yet supported" and compares structure only), `find_optimal_links` and `validate_gem_quality`. Only `compare_gem_quality` actually re-runs PoB per option.
-**Plan:** in the pob-mcp routing refactor, deprecate the table-driven tools, pointing to the build-optimization-sim playbook's swap-and-measure loop (`add_gem` / `remove_gem` / `toggle_gem` + `lua_get_stats`) and `compare_gem_quality`; then remove them.
+**Status (2026-12-04):** `analyze_skill_links`, `suggest_support_gems`, `compare_gem_setups` and `find_optimal_links` are marked DEPRECATED in their descriptions, pointing to the build-optimization-sim playbook's swap-and-measure loop (`add_gem` / `remove_gem` / `toggle_gem` + `lua_get_stats`) and `compare_gem_quality`. Remove them in a later release. `validate_gem_quality` stays (its quality/level checks are generic); its description now says the Exceptional suggestions only cover the table's supports.
 **Affects:** pob-mcp `analyze_skill_links`, `suggest_support_gems`, `compare_gem_setups`, `find_optimal_links`, `validate_gem_quality`.
+
+### `compare_trade_items` definition and handler disagree
+
+The definition asks for `item1_name`, `item2_name` and `league`; the handler reads `item_ids` (and `build_context`), so every call returns "No item IDs provided for comparison." Found 2026-12-04 while checking required arguments in the router refactor.
+**Affects:** pob-mcp `compare_trade_items` (trade API tools only).
 
 ---
 
