@@ -138,7 +138,7 @@ between otherwise-equal listings**, never as a reason to replace a good item.
 ### Add if the user mentions stash scanning
 - Fetch relevant stash tabs: `mcp__poe-trade-mcp__get_tab` (populates cache)
 - Ninja lookup on any notable uniques found — check ALL stash tabs including Char Stash, not just dump tabs. Valuable items accumulate in character stashes.
-- Note: `mcp__poe-trade-mcp__price_tab` returns 0 priced items for rares by design — the rare scorer identifies items worth checking on trade, but does not produce price estimates. Use trade search for actual rare prices.
+- Note: `mcp__poe-trade-mcp__price_tab` gives rares a triage score and a `should_trade_check` flag, never a price. Use trade search for actual rare prices (see [`stash-scanning.md`](stash-scanning.md) Stage 2).
 
 ---
 
@@ -335,7 +335,7 @@ the answer. Record dead ends in the character's `build.md` for exactly that reas
 
 ### Stash scanning
 - **Check the Char Stash tab too.** Valuable items accumulate in character stashes, not just dump tabs. Scanning only numbered dump tabs misses items that can be worth many divines.
-- **`price_tab` min_price filter always returns 0 results for rares** because `rare_scorer.price_estimate` is intentionally set to 0. The scorer identifies items worth checking on trade via `should_trade_check`, but does not produce chaos estimates. Use `mcp__poe-trade-mcp__search_trade` for actual rare pricing.
+- **The rare scorer never prices rares** (`price_estimate` is always 0 by design). Filter `price_tab` by `min_score` (on older poe-trade-mcp, `min_price` filters on that 0 and returns nothing; pass `min_price=0`). It flags items worth checking via `should_trade_check`; use `mcp__poe-trade-mcp__search_trade` for actual rare pricing.
 - **Unique items need ninja lookup, not the rare scorer.** The scorer only handles magic/rare items. For uniques, call `mcp__poe-trade-mcp__ninja_lookup` directly.
 - **Foulborn variants are priced separately from base versions.** `Foulborn Ventor's Gamble` (Foulborn prefix = reroll) has its own price tier. Check both the base and Foulborn entries in ninja results.
 

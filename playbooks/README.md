@@ -113,6 +113,42 @@ Throughout the session:
 - **When data is stale, missing, or suspect:** ask the user. Their in-game observations are always more current than any cache or wiki. Frame it as force multiplication: "Up-to-date local data lets me run faster, more accurate analyses next time."
 - **When sources conflict:** name which source you're trusting and why
 
+### 3a — Offering choices, and the player's saved preferences
+
+The player knows things no tool does: their budget, their alts, how they like to trade. When a request leaves
+a choice open, bring them in instead of guessing.
+
+1. **The request names its choice → just run it.** "scan temp prices" starts the scan.
+2. **A choice is left open → check the player's saved preferences first.** A saved answer settles it; mention
+   it in one line ("Using your saved scan tab, Temp").
+3. **No saved answer:**
+   - If a wrong guess would cost the player time or currency, **offer the options as a short numbered list**
+     and wait. "scan temp" lists the scan modes.
+   - If there is an obvious default that's cheap to undo, use it and say so in one line. Don't turn every
+     task into a questionnaire.
+4. **"Always do X" / "remember that" → save it** to the preferences file, and say where it was saved.
+   "Show my preferences" lists them; "change my X" reopens the question.
+
+Each playbook lists its own open choices; this section is the rule for handling them.
+
+**The preferences file** is `character_data/<Account>/preferences.json`. `character_data/` is gitignored and lives
+in the player's own `%APPDATA%`, so preferences are private to that player and survive suite updates. A missing
+file or key just means "no saved answer". Claude creates and edits the file when the player answers; players
+never need to edit it by hand.
+
+| Key | Holds | Example |
+|---|---|---|
+| `ask` | How often to ask: `"always"`, `"when_costly"` (default), `"never"` (use defaults, say which) | `"when_costly"` |
+| `answers` | Saved answers to open choices, by name | `{"include_minion_mods": true}` |
+| `stash` | Scan tabs, their nicknames, the default tab and mode, whether to copy results to clipboard history (see [`stash-scanning.md`](stash-scanning.md)) | `{"scan_tabs": [{"name": "Temp", "aliases": ["temp"]}], "default_tab": "Temp"}` |
+| `faustus` | The player's own Faustus listing settings (see [`stash-scanning.md`](stash-scanning.md)) | — |
+
+Keep one player's values out of every other player's defaults: a setting that suits one player's routine is an
+example, never a built-in default.
+
+**Free-form personal instructions** ("I'm new to PoE, explain terms") belong in a `CLAUDE.local.md` at the
+repo root. Claude Code reads it every session, and `.gitignore` keeps it out of commits.
+
 ---
 
 ## 4. Model selection

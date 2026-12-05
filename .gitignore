@@ -7,6 +7,9 @@
 # settings.json) IS tracked; only the .local file is ignored.
 .claude/settings.local.json
 
+# Personal Claude Code instructions (see playbooks/README.md §3a) — one player's own, never commit.
+CLAUDE.local.md
+
 # Per-character analysis notes — kept local, may reference character names/build details.
 # The directory itself is a junction (Windows) / symlink (Unix) into an external dir
 # (%APPDATA%/poe_claude_data on Windows). The real data lives outside the repo so it
