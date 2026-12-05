@@ -15,8 +15,10 @@ Cross-cutting issue tracker for the whole suite (pob-mcp, poe-trade-mcp, poe-dat
 Both rate gems from a hand-written 38-gem table in `pob-mcp/src/services/skillGemService.ts`: seven active skills (minions, Animate Guardian, Holy Relics) and five archetypes. Any other skill gets no tags and the "Generic" archetype, and the table spells supports with a " Support" suffix PoB's names lack, so even known supports never match. "Est. DPS Increase" figures are fixed guesses, not PoB calculations.
 
 **Repro (2026-12-04):** live Cyclone of Tumult build: no tags, archetype Generic, all six supports "Suboptimal", while `suggest_support_gems` on the same setup says "appears optimal".
-**Plan:** deprecate both in the pob-mcp routing refactor, pointing to `compare_gem_setups` and the build-optimization-sim playbook (PoB-calculated), then remove.
-**Affects:** pob-mcp `analyze_skill_links`, `suggest_support_gems`.
+**Origin:** upstream pob-mcp (Ian Andersen), "Phase 11 – Skill Gem Recommendations" (2025-11-01), described there as a "curated gem database (20+ support gems)"; touched only for minion archetypes and Awakened→Exceptional (2026-03).
+**Same table also drives** `compare_gem_setups` (prints "Live DPS simulation per-setup is not yet supported" and compares structure only), `find_optimal_links` and `validate_gem_quality`. Only `compare_gem_quality` actually re-runs PoB per option.
+**Plan:** in the pob-mcp routing refactor, deprecate the table-driven tools, pointing to the build-optimization-sim playbook's swap-and-measure loop (`add_gem` / `remove_gem` / `toggle_gem` + `lua_get_stats`) and `compare_gem_quality`; then remove them.
+**Affects:** pob-mcp `analyze_skill_links`, `suggest_support_gems`, `compare_gem_setups`, `find_optimal_links`, `validate_gem_quality`.
 
 ---
 
