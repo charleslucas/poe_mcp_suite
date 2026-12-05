@@ -106,6 +106,18 @@ Slowly-changing game data — the official GGG passive tree exports, atlas tree,
 
 Detailed build analyses for each character live in [`character_data/<Account>/<League>/<Character>/`](character_data/) — also gitignored (junction to `%APPDATA%/poe_claude_data/` on Windows), since they include playstyle notes and personal info. The agent reads the doc at the start of a session and appends new findings, decisions, and crafting outcomes as you work.
 
+### Your personal settings
+
+Everyone plays differently, so the agent remembers your choices instead of guessing them. When a request leaves something open, such as which stash tab to scan or how good a rare must be to bother with, the agent asks you, unless a wrong guess would cost nothing. Tell it to keep an answer and it won't ask again. Some things you can say:
+
+- *"show my preferences"*: list everything saved
+- *"scan temp prices"*: scan a tab in one mode; the first scan asks which tabs are yours to scan
+- *"always use a minimum score of 33"* or *"use 20 this time"*: a saved choice, or a one-off
+- *"always copy scan results"*: put scan results in Windows clipboard history (Win+V), best item on top
+- *"change my Faustus settings"*: your own listing bar, price steps and step-down routine for Faustus's shop
+
+Your settings are saved in `character_data/<Account>/preferences.json`, beside your character analyses. They stay private on your own computer, and suite updates never touch them. For free-form standing instructions (*"I'm new to PoE, explain terms"*), add a `CLAUDE.local.md` at the repo root; it's read every session and kept out of git. How the agent handles choices: [`playbooks/README.md`](playbooks/README.md) §3a.
+
 ### Your role as co-pilot on data hygiene
 
 The agent will narrate what it's doing so you can follow along — *"Pulling current Eldritch pool from poewiki — cached version is 14 days old," "Writing this to `reference_data/X.md` so we don't refetch next time."* When data is stale, missing, or possibly out of date for the current league, **the agent will ask you for help**:
