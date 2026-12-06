@@ -20,11 +20,6 @@ Both rate gems from a hand-written 38-gem table in `pob-mcp/src/services/skillGe
 **Status (2026-12-04):** `analyze_skill_links`, `suggest_support_gems`, `compare_gem_setups` and `find_optimal_links` are marked DEPRECATED in their descriptions, pointing to the build-optimization-sim playbook's swap-and-measure loop (`add_gem` / `remove_gem` / `toggle_gem` + `lua_get_stats`) and `compare_gem_quality`. Remove them in a later release. `validate_gem_quality` stays (its quality/level checks are generic); its description now says the Exceptional suggestions only cover the table's supports.
 **Affects:** pob-mcp `analyze_skill_links`, `suggest_support_gems`, `compare_gem_setups`, `find_optimal_links`, `validate_gem_quality`.
 
-### `compare_trade_items` definition and handler disagree
-
-The definition asks for `item1_name`, `item2_name` and `league`; the handler reads `item_ids` (and `build_context`), so every call returns "No item IDs provided for comparison." Found 2026-12-04 while checking required arguments in the router refactor.
-**Affects:** pob-mcp `compare_trade_items` (trade API tools only).
-
 ---
 
 ## Open — Claude.ai web integration
@@ -167,7 +162,8 @@ Tasks:
 
 ## Closed
 
-- **`.xml` extension mismatch across file-based tools** — fixed 2026-12-04. `restore_snapshot` already added the extension; now every tool that reads a saved build (`buildService.readBuild`, ~28 callers including `analyze_skill_links` / `suggest_support_gems`) does too, through one `buildFileName()` helper. `lua_load_build` was fixed in pob-mcp PR #2.
+- **`compare_trade_items` definition and handler disagreed** — fixed 2026-12-05 (upstream's schema): it takes `item_ids` plus the `search_id`, and `search_trade_items` now prints both.
+- **`.xml` extension mismatch across file-based tools** — mostly fixed 2026-12-04/05. Tools that read through `buildService.readBuild` (~28 callers), `lua_load_build` (pob-mcp PR #2), `save_tree`, and the handlers that open a named build (`openNamedBuild`) accept bare names. About a dozen call sites still don't (including `lua_reload_build` and snapshot listing); tracked as B7 in `pob-mcp/docs/UPSTREAM_SYNC.md`.
 - **`analyze_skill_links` / `suggest_support_gems` were file-only** — fixed 2026-12-04. With no `build_name` they read the build open in PoB (disabled groups and gems skipped, skill gem first, default = main socket group); with `build_name` they read the saved file as before.
 - **`get_skill_setup` didn't list support gems** — found already fixed 2026-12-04: it lists every gem with level/quality and tags supports `[support]`.
 - **`get_build_issues` phantom empty jewel sockets** — found already fixed 2026-12-04: only sockets whose passive node is allocated are counted.
