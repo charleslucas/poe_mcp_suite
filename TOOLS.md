@@ -28,6 +28,10 @@ Several jobs can be done by more than one server's tools. Use the preferred one;
 | What a passive node grants | pob `search_tree_nodes` / `get_tree_node` | data `search_passive` / `get_passive_detail` (flavor text, wiki-style detail) |
 | Comparing support gems | swap with `add_gem` / `remove_gem` / `toggle_gem`, read `lua_get_stats`; quality via `compare_gem_quality` | `analyze_skill_links`, `suggest_support_gems`, `compare_gem_setups`, `find_optimal_links` (deprecated: hand-written table, not PoB's calculations) |
 | League names | pob `get_active_leagues` | pob `get_leagues` |
+| Best-in-slot search weighted by the build | pob `generate_weighted_trade_query` (PoB's own weights, link built offline) | pob `find_weighted_trade_items` (API search, only for the match count) |
+| "What if I equip / allocate / toggle X?" | pob `lua_simulate` (one calculation, nothing changed) | swap with `add_item` / `update_tree_delta`, measure, restore |
+| Several real changes at once | pob `batch_modify` (all or nothing, rolls back on failure) | the individual tools one by one |
+| Which damage type kills the character | pob `analyze_defenses` (max hit per type, lowest first; `sweep_resistances` for where a resistance stops paying) | `validate_build` (no max hits) |
 
 ---
 
