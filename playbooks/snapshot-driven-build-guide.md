@@ -129,6 +129,14 @@ Everything lands in `character_data/<Account>/<League>/<Character>/`:
     - Advice logged: <ranked priorities>.
     - Next snapshot target: <level / event>.
     ```
+- **`tree.svg` / `ascendancy.svg` (optional)** — a picture of the snapshot's passive tree for the guide:
+  ```bash
+  cd pob-mcp && node scripts/dossier-tree.mjs --build "<snapshot>.xml" --icons \
+    --out "../character_data/<Account>/<League>/<Character>/snapshots/<YYYY-MM-DD>_tree"
+  ```
+  Reads the spec's tree version, class, ascendancy and nodes from the file; `--spec <n>` picks another spec,
+  `--planned <id,id,...>` numbers planned ascendancy nodes. `--icons` embeds the passive art from GGG's
+  skilltree export (current patch, a few MB). Keep the images local; don't publish them.
 - **`meta.json`** — update `level`, `latest_snapshot`, `current_stats_snapshot`, `status`, `open_items`.
 - **`journal.md`** — a dated line noting the snapshot + headline finding.
 - **When the build matures**, a cleaned synthesis of the Progression Log can be promoted into
