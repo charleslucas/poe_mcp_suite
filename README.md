@@ -8,6 +8,11 @@ Each server runs independently and exposes a set of tools the agent can call dur
 
 poe_mcp_suite is a master git repo that acts a wrapper for four independently developed MCP tools and some other useful utilities.
 
+> **New to this, or not very technical? Let Claude install it with you.** Open an empty folder in Claude Code and
+> say: *"Install poe_mcp_suite from https://github.com/charleslucas/poe_mcp_suite. Read its INSTALL.md, ask me how
+> comfortable I am with computers, and walk me through it one step at a time."* Details:
+> [INSTALL.md → The easy way](INSTALL.md#the-easy-way-install-it-with-claude).
+
 Point your AI agent at the [`AGENTS.md`](AGENTS.md) file (or [`CLAUDE.md`](CLAUDE.md) if you use Claude Code), and it should find everything it needs to install, connect to Path of Exile and Path of Building, and use all the various API calls for the tools.
 
 If you have any issues or suggestions feel free to e-mail at zerosquaredio@gmail.com, or make changes in your own repos and create pull requests back to this one. 
@@ -105,6 +110,18 @@ Slowly-changing game data — the official GGG passive tree exports, atlas tree,
 ### Per-character analyses
 
 Detailed build analyses for each character live in [`character_data/<Account>/<League>/<Character>/`](character_data/) — also gitignored (junction to `%APPDATA%/poe_claude_data/` on Windows), since they include playstyle notes and personal info. The agent reads the doc at the start of a session and appends new findings, decisions, and crafting outcomes as you work.
+
+### Your personal settings
+
+Everyone plays differently, so the agent remembers your choices instead of guessing them. When a request leaves something open, such as which stash tab to scan or how good a rare must be to bother with, the agent asks you, unless a wrong guess would cost nothing. Tell it to keep an answer and it won't ask again. Some things you can say:
+
+- *"show my preferences"*: list everything saved
+- *"scan temp prices"*: scan a tab in one mode; the first scan asks which tabs are yours to scan
+- *"always use a minimum score of 33"* or *"use 20 this time"*: a saved choice, or a one-off
+- *"always copy scan results"*: put scan results in Windows clipboard history (Win+V), best item on top
+- *"change my Faustus settings"*: your own listing bar, price steps and step-down routine for Faustus's shop
+
+Your settings are saved in `character_data/<Account>/preferences.json`, beside your character analyses. They stay private on your own computer, and suite updates never touch them. For free-form standing instructions (*"I'm new to PoE, explain terms"*), add a `CLAUDE.local.md` at the repo root; it's read every session and kept out of git. How the agent handles choices: [`playbooks/README.md`](playbooks/README.md) §3a.
 
 ### Your role as co-pilot on data hygiene
 
