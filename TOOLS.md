@@ -23,7 +23,7 @@ Several jobs can be done by more than one server's tools. Use the preferred one;
 | Trade listings with prices | pob `search_trade_listings` | — |
 | Price of a named item | trade `ninja_lookup` | data `price_check` (same source), pob `get_item_price`, trade `get_price` (local price history only) |
 | Price of a specific item (gem level/quality, links) | trade `price_item` / `price_items` | — |
-| Gem data (tags, per-level stats, quality) | pob `get_gem_detail` | data `get_gem_detail` (known broken for some gems), data `search_gem` (keyword search) |
+| Gem data (tags, per-level stats, quality) | pob `get_gem_detail` | data `get_gem_detail` (poedb, with PoB data filling gems poedb has no tooltip for), data `search_gem` (keyword search) |
 | What can roll on an item | pob `list_craftable_mods_for_base` / `search_crafting_mods` | data `search_mods`; data `search_craft_mods` for Craft of Exile mod IDs |
 | What a passive node grants | pob `search_tree_nodes` / `get_tree_node` | data `search_passive` / `get_passive_detail` (flavor text, wiki-style detail) |
 | Comparing support gems | swap with `add_gem` / `remove_gem` / `toggle_gem`, read `lua_get_stats`; quality via `compare_gem_quality` | `analyze_skill_links`, `suggest_support_gems`, `compare_gem_setups`, `find_optimal_links` (deprecated: hand-written table, not PoB's calculations) |
