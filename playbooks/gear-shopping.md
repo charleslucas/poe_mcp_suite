@@ -282,6 +282,7 @@ a nerf-detection signal for the build that needed it.
 ### Trade search
 - **poe.ninja prices are variant-specific.** Queen's Decree is priced at 287c for 6-linked. A 2-socket Queen's Decree in your stash is worth ~10c. Always check the `links` and `variant` fields in ninja results before reporting a price.
 - **Pseudo stat IDs find more listings than explicit stat IDs.** `pseudo.pseudo_total_dexterity` matches any combination of `+# to Dexterity` and `+# to Dexterity and Intelligence` etc. Use explicit IDs only when you specifically need a mod from one explicit line.
+- ◐ **Buying a base to craft on: filter for an open affix.** `pseudo.pseudo_number_of_empty_suffix_mods` (min 1), or the `_prefix_` version, finds items with room for a bench craft. A community fork found that "number of suffix mods, max 0" returned nothing for flasks where this works. *(Unverified here.)*
 - **Jewel dex is capped well below 35.** A single viridian jewel cannot roll 35+ dex — the max roll for a single `+# to Dexterity` mod is ~25. If you need 35 dex from a jewel, it must come from two mods (e.g., `+# to Dex` + `+# to Dex and Int`). If no listings exist at that threshold, lower to 25+ and look for a ring instead.
 
 ### 🚨 "It's in the game data" is NOT "you can get it" — gate every find on obtainability
