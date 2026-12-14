@@ -10,15 +10,7 @@ Cross-cutting issue tracker for the whole suite (pob-mcp, poe-trade-mcp, poe-dat
 
 ## Open — tool quality / bugs
 
-### `analyze_skill_links` / `suggest_support_gems` give heuristic, mostly wrong advice
-
-Both rate gems from a hand-written 38-gem table in `pob-mcp/src/services/skillGemService.ts`: seven active skills (minions, Animate Guardian, Holy Relics) and five archetypes. Any other skill gets no tags and the "Generic" archetype, and the table spells supports with a " Support" suffix PoB's names lack, so even known supports never match. "Est. DPS Increase" figures are fixed guesses, not PoB calculations.
-
-**Repro (2026-12-04):** live Cyclone of Tumult build: no tags, archetype Generic, all six supports "Suboptimal", while `suggest_support_gems` on the same setup says "appears optimal".
-**Origin:** upstream pob-mcp (Ian Andersen), "Phase 11 – Skill Gem Recommendations" (2025-11-01), described there as a "curated gem database (20+ support gems)"; touched only for minion archetypes and Awakened→Exceptional (2026-03).
-**Same table also drives** `compare_gem_setups` (prints "Live DPS simulation per-setup is not yet supported" and compares structure only), `find_optimal_links` and `validate_gem_quality`. Only `compare_gem_quality` actually re-runs PoB per option.
-**Status (2026-12-04):** `analyze_skill_links`, `suggest_support_gems`, `compare_gem_setups` and `find_optimal_links` are marked DEPRECATED in their descriptions, pointing to the build-optimization-sim playbook's swap-and-measure loop (`add_gem` / `remove_gem` / `toggle_gem` + `lua_get_stats`) and `compare_gem_quality`. Remove them in a later release. `validate_gem_quality` stays (its quality/level checks are generic); its description now says the Exceptional suggestions only cover the table's supports.
-**Affects:** pob-mcp `analyze_skill_links`, `suggest_support_gems`, `compare_gem_setups`, `find_optimal_links`, `validate_gem_quality`.
+_None open._
 
 ---
 
@@ -164,6 +156,7 @@ Tasks:
 
 - **`compare_trade_items` definition and handler disagreed** — fixed 2026-12-05 (upstream's schema): it takes `item_ids` plus the `search_id`, and `search_trade_items` now prints both.
 - **`.xml` extension mismatch across file-based tools** — mostly fixed 2026-12-04/05. Tools that read through `buildService.readBuild` (~28 callers), `lua_load_build` (pob-mcp PR #2), `save_tree`, and the handlers that open a named build (`openNamedBuild`) accept bare names. About a dozen call sites still don't (including `lua_reload_build` and snapshot listing); tracked as B7 in `pob-mcp/docs/UPSTREAM_SYNC.md`.
+- **`analyze_skill_links` / `suggest_support_gems` / `compare_gem_setups` / `find_optimal_links` gave heuristic, mostly wrong advice** — removed 2026-12-12 (deprecated 2026-12-04). They rated gems from a hand-written 38-gem table, not PoB's calculations; any skill outside it fell to a "Generic" archetype (repro: Cyclone of Tumult, all six supports "Suboptimal"). Use the swap-and-measure loop (`add_gem` / `remove_gem` / `toggle_gem` + `lua_get_stats`) or `compare_gem_quality`. `validate_gem_quality` stays; its Exceptional suggestions still cover only the table's supports.
 - **`analyze_skill_links` / `suggest_support_gems` were file-only** — fixed 2026-12-04. With no `build_name` they read the build open in PoB (disabled groups and gems skipped, skill gem first, default = main socket group); with `build_name` they read the saved file as before.
 - **`get_skill_setup` didn't list support gems** — found already fixed 2026-12-04: it lists every gem with level/quality and tags supports `[support]`.
 - **`get_build_issues` phantom empty jewel sockets** — found already fixed 2026-12-04: only sockets whose passive node is allocated are counted.

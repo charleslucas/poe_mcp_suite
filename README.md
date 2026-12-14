@@ -21,7 +21,7 @@ If you have any issues or suggestions feel free to e-mail at zerosquaredio@gmail
 
 ## Tool Reference
 
-**[`TOOLS.md`](TOOLS.md)** — top-level index of all ~172 tools organized by category, with cross-server views (build management, passive tree, jewel awareness, trade, economy, etc.).
+**[`TOOLS.md`](TOOLS.md)** — top-level index of all ~168 tools organized by category, with cross-server views (build management, passive tree, jewel awareness, trade, economy, etc.).
 
 For per-server detail (descriptions, arguments), see each submodule's own doc:
 

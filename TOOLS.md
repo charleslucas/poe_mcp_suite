@@ -26,7 +26,7 @@ Several jobs can be done by more than one server's tools. Use the preferred one;
 | Gem data (tags, per-level stats, quality) | pob `get_gem_detail` | data `get_gem_detail` (poedb, with PoB data filling gems poedb has no tooltip for), data `search_gem` (keyword search) |
 | What can roll on an item | pob `list_craftable_mods_for_base` / `search_crafting_mods` | data `search_mods`; data `search_craft_mods` for Craft of Exile mod IDs |
 | What a passive node grants | pob `search_tree_nodes` / `get_tree_node` | data `search_passive` / `get_passive_detail` (flavor text, wiki-style detail) |
-| Comparing support gems | swap with `add_gem` / `remove_gem` / `toggle_gem`, read `lua_get_stats`; quality via `compare_gem_quality` | `analyze_skill_links`, `suggest_support_gems`, `compare_gem_setups`, `find_optimal_links` (deprecated: hand-written table, not PoB's calculations) |
+| Comparing support gems | swap with `add_gem` / `remove_gem` / `toggle_gem`, read `lua_get_stats`; quality via `compare_gem_quality` | — (the old heuristic tools `analyze_skill_links`, `suggest_support_gems`, `compare_gem_setups`, `find_optimal_links` were removed 2026-12-12) |
 | League names | pob `get_active_leagues` | pob `get_leagues` |
 | Best-in-slot search weighted by the build | pob `generate_weighted_trade_query` (PoB's own weights, link built offline) | pob `find_weighted_trade_items` (API search, only for the match count) |
 | "What if I equip / allocate / toggle X?" | pob `lua_simulate` (one calculation, nothing changed) | swap with `add_item` / `update_tree_delta`, measure, restore |
@@ -166,7 +166,6 @@ Comprehensive coverage of how socketed jewels affect the tree. All new this iter
 | `create_socket_group` / `toggle_socket_group` / `setup_skill_with_gems` | pob |
 | `remove_skill` / `set_main_skill` / `get_skill_setup` | pob |
 | `optimize_skill_links` / `gem_upgrade_path` / `compare_gem_quality` | pob |
-| `analyze_skill_links` / `suggest_support_gems` / `compare_gem_setups` / `find_optimal_links` (deprecated) | pob |
 | `search_gem` / `get_gem_detail` | poe-data-mcp |
 
 ## 🛡 Items, Flasks, Anointments
