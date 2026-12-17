@@ -11,6 +11,7 @@ does not) cascade into.** The `SessionStart` hook *detects* most of these trigge
 ```
 GGG client patch / league launch ─┬─> GGG skilltree-export ──> reference_data/skilltree   (terminal)
                                    ├─> GGG atlastree-export ──> reference_data/atlastree   (terminal)
+                                   ├─> GGG poe2-skilltree-export ─> reference_data/poe2-skilltree (terminal; PoE 2 patches)
                                    ├─> GGG patch notes ───────> patch_notes_index / mechanics_index / freshness_index
                                    ├─> poe.ninja/trade prices > _watchlist.md, character price snapshots  (never cached long)
                                    ├─> poewiki (lags days) ───> eldritch_implicits/, leagues/{league}.md, shrines.md
@@ -32,7 +33,7 @@ The big cascade. Roughly in availability order (they don't all land at once):
 
 | Refresh | How | Gate / timing |
 |---|---|---|
-| **GGG tree exports** (`skilltree`, `atlastree`) | in each submodule: `git fetch upstream --tags && git merge <ver>` → **push fork** → advance suite pointer → commit/push suite | GGG tags usually available **~launch** (ahead of PoB). Clean merges of the `X.Y.0` tag. |
+| **GGG tree exports** (`skilltree`, `atlastree`, `poe2-skilltree` — the last on `main`, tracks PoE 2 versions) | in each submodule: `git fetch upstream --tags && git merge <ver>` → **push fork** → advance suite pointer → commit/push suite | GGG tags usually available **~launch** (ahead of PoB). Clean merges of the `X.Y.0` tag. |
 | **Patch notes / mechanics / freshness** | update `patch_notes_index.md` (thread links), `mechanics_index.md` (scope tags: core/league/removed/nerfed), `freshness_index.md` (per-model cutoffs, current-league callout) | GGG posts at launch; cross-check the official thread. |
 | **Prices reset** | run the **`league-transition`** skill → flip `.mcp.json` `POE_LEAGUE`, invalidate ninja caches, re-baseline `_watchlist.md`, fix character `meta.json` league fields | at launch, once `get_active_leagues` shows the new league live |
 | **Wiki caches** | re-fetch `eldritch_implicits/`, generate `leagues/{league}.md`, refresh `shrines.md` | **poewiki lags days** — don't expect it at launch |

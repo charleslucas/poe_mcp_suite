@@ -16,6 +16,7 @@
 | **poe-trade-mcp** | `charleslucas/poe-trade-mcp` (master) | Python | git fork; `python poe_all.py` | no packaging files; **NOT on PyPI** |
 | **PathOfBuilding** | `charleslucas/PathOfBuilding` (api-stdio) | Lua | **git fork push** — this is where pob-mcp's *runtime* Lua (`src/API/{Handlers,BuildOps,TcpServer}.lua`) actually releases; it reaches the user's PoB via `pob-mcp/InstallTcpApi.ps1` (run by `LaunchPoBWithAPI.bat`) | e.g. the 2026-07-25 3.29 import fix shipped here |
 | **skilltree / atlastree** | `charleslucas/poe-{skilltree,atlastree}-export` (master) | data | git fork push (GGG mirror — see `UPDATING.md`) | tracks GGG releases |
+| **poe2-skilltree** | `charleslucas/poe2-skilltree-export` (main) | data (PoE 2) | git fork push (GGG mirror — see `UPDATING.md`) | tracks GGG's PoE 2 releases |
 
 ## Third-party deps — NOT ours, never "release" these
 - **`google-ai-mode-mcp`** (npm; maintainer `pleaseprompto <hello@geromedexheimer.de>`) — the Google-AI-Mode

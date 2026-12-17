@@ -17,3 +17,6 @@
 [submodule "reference_data/atlastree"]
 	path = reference_data/atlastree
 	url = https://github.com/charleslucas/poe-atlastree-export.git
+[submodule "reference_data/poe2-skilltree"]
+	path = reference_data/poe2-skilltree
+	url = https://github.com/charleslucas/poe2-skilltree-export.git
