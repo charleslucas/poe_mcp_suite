@@ -34,7 +34,10 @@ for path in $paths; do
   # with a single-branch refspec (e.g. +refs/heads/dev:refs/remotes/origin/dev),
   # which hides the recorded pointer from the reachability check and produces a
   # false failure. Non-fatal on failure (offline): fall back to cached refs.
-  git -C "$path" fetch -q origin '+refs/heads/*:refs/remotes/origin/*' 2>/dev/null \
+  # Shallow submodules (PathOfBuilding-PoE2, ~1.9 GB of history) stay shallow.
+  depth=""
+  [ "$(git -C "$path" rev-parse --is-shallow-repository 2>/dev/null)" = "true" ] && depth="--depth=1"
+  git -C "$path" fetch -q $depth origin '+refs/heads/*:refs/remotes/origin/*' 2>/dev/null \
     || echo "pre-push: WARNING: fetch failed for '$path'; checking against cached remote refs" >&2
 
   if ! git -C "$path" branch -r --contains "$sha" 2>/dev/null | grep -q .; then

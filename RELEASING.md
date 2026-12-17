@@ -15,6 +15,7 @@
 | **poe-data-mcp** | `charleslucas/poe-data-mcp` (main) | Python | **PUBLISHED — PyPI** (`uvx poe-data-mcp` / `pipx run`) + **MCP Registry**; this machine also runs it locally via `.mcp.json`. Release = **push a `vX.Y.Z` git tag** → `publish-mcp.yml` builds (`uv build`) + publishes to PyPI (trusted publishing/OIDC, no token) + MCP Registry + GitHub Release. The **tag** is the version (static `pyproject` version is ignored). | **v0.3.0 on PyPI** |
 | **poe-trade-mcp** | `charleslucas/poe-trade-mcp` (master) | Python | git fork; `python poe_all.py` | no packaging files; **NOT on PyPI** |
 | **PathOfBuilding** | `charleslucas/PathOfBuilding` (api-stdio) | Lua | **git fork push** — this is where pob-mcp's *runtime* Lua (`src/API/{Handlers,BuildOps,TcpServer}.lua`) actually releases; it reaches the user's PoB via `pob-mcp/InstallTcpApi.ps1` (run by `LaunchPoBWithAPI.bat`) | e.g. the 2026-07-25 3.29 import fix shipped here |
+| **PathOfBuilding-PoE2** | `charleslucas/PathOfBuilding-PoE2` (master) | Lua (PoE 2) | git fork push — unmodified mirror of upstream releases; nothing of ours ships here yet | shallow submodule |
 | **skilltree / atlastree** | `charleslucas/poe-{skilltree,atlastree}-export` (master) | data | git fork push (GGG mirror — see `UPDATING.md`) | tracks GGG releases |
 | **poe2-skilltree** | `charleslucas/poe2-skilltree-export` (main) | data (PoE 2) | git fork push (GGG mirror — see `UPDATING.md`) | tracks GGG's PoE 2 releases |
 

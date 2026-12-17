@@ -18,6 +18,7 @@ GGG client patch / league launch ─┬─> GGG skilltree-export ──> referen
                                    └─> craftofexile ─────────> reference_data/craftofexile/
 
 PoB Community release ─────────────> PathOfBuilding submodule ──> reference_data/text_lake/  (regen)
+PoB Community (PoE2) release ──────> PathOfBuilding-PoE2 submodule  (terminal for now; a PoE 2 text lake would hang off it)
                                                               └──> PoB app install (TCP) + fork push (RELEASING.md)
 ```
 
@@ -42,6 +43,7 @@ The big cascade. Roughly in availability order (they don't all land at once):
 ### 2. PoB Community release (new PoB version, e.g. v2.66 / 3.29)
 | Refresh | How | Note |
 |---|---|---|
+| **PoB (PoE 2) submodule** | in `PathOfBuilding-PoE2/`: `git fetch --depth 1 upstream tag <ver>` → `git merge --ff-only FETCH_HEAD` (or `reset --hard`, since nothing of ours is on it) → **push fork** `master` → advance suite pointer | shallow clone; `master` = upstream's latest release |
 | **PoB submodule** | in `PathOfBuilding/`: merge `upstream` tag/dev → **push fork FIRST** → advance suite pointer | branch is `api-stdio`; push-order guarded by `.githooks/pre-push` |
 | ⚠ **API signature check** | **`python scripts/check_pob_api_signatures.py`** — exit 0 = clean, 1 = drift | **Run this immediately after the submodule merge.** PoB changing a method's parameters does not break parsing; it fails at runtime, mid-analysis, with a confusing Lua error. Three such breaks since the 3.29 sync (`ImportPassiveTreeAndJewels`, `ImportItemsAndSkills`, `ImportFromNodeList` — the last silently shifted every argument because a param was *prepended*). Investigate every warning; only add to `REVIEWED_OPTIONAL` after confirming in PoB's source that the omitted params really are optional |
 | **Text lake** | `python scripts/generate_text_lake.py` → re-stamp `MANIFEST.md` patch (~90s) | **its ONLY trigger.** Local-only output — never commit (`legal_considerations.md`) |
@@ -73,4 +75,4 @@ Always **push the sub-repo first, then advance the suite pointer** (`git -C <sub
 && commit && push` in the suite). Pushing the suite pointer before the submodule commit exists on its fork
 leaves `origin/main` referencing an unfetchable commit. The tracked `.githooks/pre-push` hook guards this
 (enable once per clone: `git config core.hooksPath .githooks`). Submodule branches differ: `PathOfBuilding` =
-`api-stdio`, `poe-data-mcp` = `main`, `poe-trade-mcp` = `master`, tree exports = `master`.
+`api-stdio`, `PathOfBuilding-PoE2` = `master`, `poe-data-mcp` = `main`, `poe-trade-mcp` = `master`, tree exports = `master` (`poe2-skilltree` = `main`).

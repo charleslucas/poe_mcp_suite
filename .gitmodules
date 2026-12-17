@@ -20,3 +20,8 @@
 [submodule "reference_data/poe2-skilltree"]
 	path = reference_data/poe2-skilltree
 	url = https://github.com/charleslucas/poe2-skilltree-export.git
+[submodule "PathOfBuilding-PoE2"]
+	shallow = true
+	path = PathOfBuilding-PoE2
+	url = https://github.com/charleslucas/PathOfBuilding-PoE2.git
+	branch = master

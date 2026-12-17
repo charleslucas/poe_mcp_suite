@@ -29,6 +29,7 @@ The rest of this guide is the full manual reference, and what Claude follows.
 | `poe-trade-mcp/` | Python | Trade site search (returns URLs), item pricing, loot filter editing; stash scanning ⚠️ blocked (see [`playbooks/stash-scanning.md`](playbooks/stash-scanning.md)) |
 | `poe-data-mcp/` | Python | Wiki lookups, game data (gems, items, passives, maps), poe.ninja economy |
 | `PathOfBuilding/` | Lua | Fork of PoB with a TCP/stdio JSON-RPC API — the calc backend for pob-mcp |
+| `PathOfBuilding-PoE2/` | Lua | Unmodified fork of Path of Building for **PoE 2** (`master` = latest release), cloned shallow. Data source for future PoE 2 work (text lake, offline data); nothing reads it yet. |
 | `google-ai-mode` (npx) | Node.js | Google AI Mode search — live synthesized answers with citations for freshness-sensitive PoE questions (patch notes, current meta, recent mechanics). Not a submodule; runs via `npx google-ai-mode-mcp@latest` so it always stays current with Google's interface changes. |
 
 ---

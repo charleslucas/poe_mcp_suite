@@ -187,6 +187,11 @@ A fork of Path of Building Community with a JSON-RPC API layer added (`src/API/`
 
 The API additions live on the `api-stdio` branch and are designed to be non-destructive: the PoB GUI remains fully usable while the agent works with the same build through the API.
 
+### PathOfBuilding-PoE2 *(master branch)*
+**Repo:** [charleslucas/PathOfBuilding-PoE2](https://github.com/charleslucas/PathOfBuilding-PoE2)
+
+An unmodified fork of [Path of Building Community (PoE2)](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), tracking its releases on `master`. It's here as the data source for PoE 2 support (a PoE 2 text lake, offline gem/item data); no tool reads it yet. It's a shallow submodule (latest commit only), because the full history is about 1.9 GB. The live PoE 2 connection doesn't need it: the TCP API Lua comes from `PathOfBuilding/src/API` and is installed into the PoE 2 PoB the same way as for PoE 1.
+
 ---
 
 ## Data Submodules
