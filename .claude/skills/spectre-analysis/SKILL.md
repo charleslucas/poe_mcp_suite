@@ -13,8 +13,8 @@ source of truth — read them rather than working from memory.
 The one thing that invalidates naive work here:
 
 - **PoB applies the buffs of only ONE spectre** — the selected minion of a Raise Spectre instance
-  (`CalcPerform.lua:2169`). Adding a spectre and seeing **zero change** is the *expected* result for a
-  non-selected spectre, and is indistinguishable from a broken mod. Measure by listing the spectre
+  (the `activeSpectreList` block in `CalcPerform.lua`). Adding a spectre and seeing **zero change** is the
+  *expected* result for a non-selected spectre, and is indistinguishable from a broken mod. Measure by listing the spectre
   **first**, or build the modeling group (playbook Step 3) to model several at once.
 - Imports never set spectres; the PoE API doesn't report them. A modeling group is destroyed by every
   import — re-add it as part of the post-import checklist.

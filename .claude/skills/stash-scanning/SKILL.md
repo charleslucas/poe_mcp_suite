@@ -1,6 +1,6 @@
 ---
 name: stash-scanning
-description: Stash tab scanning and item pricing — list/get/price stash tabs (POESESSID, undocumented endpoint working as of 2026-11-18), score_rare for single items.
+description: Stash tab scanning and item pricing — list/get/price stash tabs (POESESSID, undocumented endpoint), score_rare for single items.
 when_to_use: Use for scanning or pricing stash contents — "scan temp", "scan temp prices", "scan dump / vendor", "what's in my stash worth selling", "price my dump tab", "is this item worth listing", "what should I vendor", "what should I list with Faustus". Stash tools take an optional league (default POE_LEAGUE; pass "Standard" for Standard tabs).
 ---
 
