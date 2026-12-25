@@ -3,11 +3,11 @@
 Why this exists
 ---------------
 PoB applies a spectre's buffs only when that spectre is the selected minion of a
-Raise Spectre skill instance (`CalcPerform.lua:2169` collects `activeSkill.minion.type`
-per instance, then applies buffs only for spectres in that list). With one Raise
-Spectre gem that is exactly ONE spectre -- every other raised spectre is inert in the
-calc, and adding one changes nothing at all, which reads as "no effect" but means
-"not selected".
+Raise Spectre skill instance (the `activeSpectreList` block in `CalcPerform.lua` collects
+`activeSkill.minion.type` per instance, then applies buffs only for spectres in that
+list). With one Raise Spectre gem that is exactly ONE spectre -- every other raised
+spectre is inert in the calc, and adding one changes nothing at all, which reads as
+"no effect" but means "not selected".
 
 This adds an unassigned, Full-DPS-excluded socket group holding one Raise Spectre gem
 per extra spectre, each pinned via the per-gem `skillMinion` attribute, so every raised

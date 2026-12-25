@@ -179,7 +179,7 @@ silently simulates *generic* spectres and misses all of the above. Set them with
 (fuzzy names, e.g. `["perfect guardian turtle"]`) — pob-mcp, added 2026-08-09.
 
 ### 3e-1. ⚠ PoB models the buffs of only ONE spectre — every multi-spectre build is under-modeled
-Root-caused 2026-08-09 in [`CalcPerform.lua:2169`](../../PathOfBuilding/src/Modules/CalcPerform.lua#L2169):
+Root-caused 2026-08-09 in the `activeSpectreList` block of [`CalcPerform.lua`](../../PathOfBuilding/src/Modules/CalcPerform.lua):
 PoB collects `activeSkill.minion.type` for each **Raise Spectre skill instance**, then applies spectre buffs
 **only for spectres in that list**. One Raise Spectre gem ⇒ one selected minion ⇒ exactly **one** spectre's
 buffs are modeled, no matter how many you have raised. The rest are inert in the calc.
@@ -232,7 +232,7 @@ scales?"** Four mod destinations, and only two usually matter to a minion build:
 | the spectre's own stats (bare `mod(...)`) | itself | ~nothing — see the buff-bot rule below |
 | `PlayerModifier` | you | usually **worthless**: "5% MORE physical damage" or impale effect buffs *your* hits, and your minions deal the damage. Only defensive/utility ones count (turtle's PDR, flask effect) |
 | `MinionModifier` | your minions | **the jackpot** — but read the tag gate |
-| `AllyModifier` | you **and** your minions (`CalcPerform.lua:2194` inserts into both lists) | jackpot, ungated |
+| `AllyModifier` | you **and** your minions (the `AllyModifier` branch in `CalcPerform.lua` inserts into both lists) | jackpot, ungated |
 
 **Buff-bot rule: a spectre's own damage is usually irrelevant, so buy the aura, not the monster.** Measured:
 the Hulking Miscreation contributed **5,846 DPS of its own — 0.27%** of the build's total, while its buff was

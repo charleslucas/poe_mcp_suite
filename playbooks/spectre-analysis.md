@@ -22,7 +22,7 @@ Cursory when it's one lookup ("what does a Perfect Guardian Turtle grant?" → t
 1. **Imports NEVER set spectres.** The PoE character API doesn't report raised spectres, so an imported
    build simulates *generic* spectres and misses every buff. Set them with `set_spectres`.
 2. **PoB applies a spectre's buffs only when it is the selected minion of a Raise Spectre skill instance**
-   ([`CalcPerform.lua:2169`](../PathOfBuilding/src/Modules/CalcPerform.lua#L2169) — it collects
+   (the `activeSpectreList` block in [`CalcPerform.lua`](../PathOfBuilding/src/Modules/CalcPerform.lua) — it collects
    `activeSkill.minion.type` per Raise Spectre instance, then applies buffs only for spectres in that list).
    One Raise Spectre gem ⇒ **exactly one** spectre modeled, whichever is selected (the first by default).
    Every other raised spectre is inert in the calc.
