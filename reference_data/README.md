@@ -170,7 +170,7 @@ The extraction script is in this session's history if needed — basic pattern i
 - **Already covered by PoB?** Yes — PoB ingests this same data. The GGG copy is mostly insurance.
 
 ### poe2-skilltree-export
-- **What it has:** Path of Exile 2's passive skill tree, one commit per game version (`1.0.0 preview` as of 2026-12-11)
+- **What it has:** Path of Exile 2's passive skill tree, one commit per game version (`1.0.1` as of 2026-12-23)
 - **When to use:** PoE 2 work only (see suite issue #5). No suite tool reads it yet.
 - **Format:** a single `data.json` at the repo root, plus `assets/`. Default branch is `main`, unlike the PoE 1 exports' `master`.
 - **Already covered by PoB?** PoB for PoE 2 (a separate program) ingests the same data.
